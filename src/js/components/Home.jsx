@@ -1,27 +1,56 @@
-import React from "react";
+import React, { useState } from "react";
+import { IoCloseOutline } from "react-icons/io5";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
 
 //create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+const Home = () => {
+
+	//
+	const [inputValue, setInputValue] = useState("");
+	const [todos, setTodos] = useState([]);
+
+	// añadir tareas cuano esté vacío el campo
+	let mensaje = null;
+
+	if (todos.length === 0) {
+		mensaje = "No hay tareas, añadir tareas";
+	}
+
+	return (
+
+		<div className="container">
+
+			<h1 className="mt-5 mb-5">todos</h1>
+			<ul>
+				<li><input className="w-100" type="text" placeholder="What do you need?" onChange={(e) => setInputValue(e.target.value)}
+					value={inputValue}
+					onKeyPress={(e) => {
+						if (e.key === "Enter") {
+							setTodos(todos.concat(inputValue));
+							setInputValue("")
+						}
+					}}
+				></input>
+
+				</li>
+
+				{todos.map((items, index) => (
+					<li className="d-flex justify-content-between">
+						{items} <IoCloseOutline className="delete-icon" onClick={() => setTodos(todos.filter((t, currentIndex) => index != currentIndex))} />
+					</li>
+				))}
+
+			</ul>
+
+				{mensaje && <p>{mensaje}</p>}
+
+			<div>{todos.length} item left</div>
+
 		</div>
+
+
+
 	);
 };
 

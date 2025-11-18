@@ -9,3 +9,36 @@
     import 'relative/path/to/stylesheet.scss';
 
 */
+
+h1{
+    color: rgb(236, 221, 222);
+    text-align: center;
+    font-size: 90px;
+}
+ul{
+    padding: 0;
+    margin-bottom: 0;
+}
+
+ul li{
+    border: 1px solid grey;
+    list-style : none;
+    width: 600px;
+    padding: 10px;
+    border-color: rgb(215, 213, 213);
+}
+input{
+    border: none;
+}
+
+.delete-icon{
+    color: transparent;
+    font-size: 30px;
+}
+
+.delete-icon:hover{
+    color: red;
+
+}
+
+

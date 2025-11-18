@@ -9,36 +9,55 @@
     import 'relative/path/to/stylesheet.scss';
 
 */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap');
 
-h1{
+body {
+    font-family: "Quicksand";
+}
+
+h1 {
     color: rgb(236, 221, 222);
     text-align: center;
-    font-size: 90px;
+    font-size: 100px;
 }
-ul{
+
+ul {
     padding: 0;
     margin-bottom: 0;
 }
 
-ul li{
+ul li {
     border: 1px solid grey;
-    list-style : none;
+    list-style: none;
     width: 600px;
     padding: 10px;
     border-color: rgb(215, 213, 213);
+    color: rgb(110, 109, 109);
+    font-size: 20px;
+    box-shadow: 5px 2px 5px rgb(212, 212, 212);
 }
-input{
+
+input {
     border: none;
 }
 
-.delete-icon{
+.delete-icon {
     color: transparent;
     font-size: 30px;
 }
 
-.delete-icon:hover{
+.delete-icon:hover {
     color: red;
 
 }
 
+.contador {
+    color: rgb(176, 154, 154);
+    font-size: 15px;
+}
+
+p {
+    color: rgb(147, 69, 159);
+    font-size: 15px;
+}
 
